@@ -28,23 +28,25 @@ module Userlist
     private
 
       def serialize_resource(resource)
-        preventing_circular_serialization(resource, fallback: resource.identifier) do
-          return unless serialize?(resource)
+        return resource.identifier if serialized_resources.include?(resource)
 
-          serialized = {}
+        serialized_resources << resource
 
-          resource.attribute_names.each do |name|
-            serialized[name] = resource.send(name)
-          end
+        return unless serialize?(resource)
 
-          resource.association_names.each do |name|
-            next unless result = serialize_association(resource.send(name))
+        serialized = {}
 
-            serialized[name] = result
-          end
-
-          serialized
+        resource.attribute_names.each do |name|
+          serialized[name] = resource.send(name)
         end
+
+        resource.association_names.each do |name|
+          next unless result = serialize_association(resource.send(name))
+
+          serialized[name] = result
+        end
+
+        serialized
       end
 
       def serialize_association(association)
@@ -71,23 +73,6 @@ module Userlist
 
       def serialized_resources
         @serialized_resources ||= Set.new
-      end
-
-      def serialized_types
-        @serialized_types ||= Set.new
-      end
-
-      def preventing_circular_serialization(resource, fallback: nil)
-        return fallback if serialized_types.include?(resource.class) || serialized_resources.include?(resource)
-
-        serialized_types.add(resource.class)
-        serialized_resources.add(resource)
-
-        begin
-          yield
-        ensure
-          serialized_types.delete(resource.class)
-        end
       end
     end
   end

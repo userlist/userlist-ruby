@@ -170,7 +170,19 @@ RSpec.describe Userlist::Push::Serializer do
                 company: {
                   identifier: 'company-identifier',
                   name: 'Example, Inc.',
-                  signed_up_at: nil
+                  signed_up_at: nil,
+                  relationships: [
+                    {
+                      company: 'company-identifier',
+                      user: {
+                        identifier: 'other-user-identifier',
+                        email: 'bar@example.com'
+                      },
+                      properties: {
+                        role: 'member'
+                      }
+                    }
+                  ]
                 },
                 properties: {
                   role: 'admin'
@@ -372,7 +384,19 @@ RSpec.describe Userlist::Push::Serializer do
             company: {
               identifier: 'company-identifier',
               name: 'Example, Inc.',
-              signed_up_at: nil
+              signed_up_at: nil,
+              relationships: [
+                {
+                  company: 'company-identifier',
+                  user: {
+                    identifier: 'other-user-identifier',
+                    email: 'bar@example.com'
+                  },
+                  properties: {
+                    role: 'member'
+                  }
+                }
+              ]
             },
             properties: {
               role: 'admin'
@@ -485,7 +509,19 @@ RSpec.describe Userlist::Push::Serializer do
                   company: {
                     identifier: 'company-identifier',
                     name: 'Example, Inc.',
-                    signed_up_at: nil
+                    signed_up_at: nil,
+                    relationships: [
+                      {
+                        company: 'company-identifier',
+                        user: {
+                          identifier: 'other-user-identifier',
+                          email: 'bar@example.com'
+                        },
+                        properties: {
+                          role: 'member'
+                        }
+                      }
+                    ]
                   },
                   properties: {
                     role: 'admin'
