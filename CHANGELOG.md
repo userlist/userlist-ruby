@@ -2,6 +2,9 @@
 
 ## Unreleased (main)
 
+## v1.2.0 (2026-12-07)
+
+- Generate tokens without relying on the base64 library, which is no longer a default gem on Ruby 3.4 and later
 - Make sure relationships without either a user or a company are not deletable
 - Don't explicitly set theme to nil when sending messages via the delivery method
 
