@@ -1,4 +1,6 @@
 require 'set'
+require 'date'
+require 'time'
 
 module Userlist
   class Push
@@ -37,7 +39,7 @@ module Userlist
         serialized = {}
 
         resource.attribute_names.each do |name|
-          serialized[name] = resource.send(name)
+          serialized[name] = serialize_value(resource.send(name))
         end
 
         resource.association_names.each do |name|
@@ -47,6 +49,23 @@ module Userlist
         end
 
         serialized
+      end
+
+      def serialize_value(value)
+        case value
+        when Hash
+          value.transform_values { |item| serialize_value(item) }
+        when Array
+          value.map { |item| serialize_value(item) }
+        else
+          date_or_time?(value) ? value.iso8601 : value
+        end
+      end
+
+      # Uses is_a? rather than case/when so ActiveSupport::TimeWithZone,
+      # which only claims to be a Time via is_a?, is converted as well.
+      def date_or_time?(value)
+        value.is_a?(Time) || value.is_a?(Date)
       end
 
       def serialize_association(association)

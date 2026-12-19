@@ -80,6 +80,34 @@ RSpec.describe Userlist::Push::Resource do
     end
   end
 
+  describe '#to_json' do
+    let(:payload) do
+      {
+        identifier: 'object-id',
+        time: Time.utc(2018, 1, 1, 12, 30, 0),
+        date: Date.new(2018, 1, 1),
+        datetime: DateTime.new(2018, 1, 1, 12, 30, 0),
+        properties: {
+          nested_time: Time.utc(2018, 1, 1, 12, 30, 0)
+        }
+      }
+    end
+
+    let(:json) { JSON.parse(JSON.generate(subject)) }
+
+    it 'should serialize date values as iso8601' do
+      expect(json).to eq(
+        'identifier' => 'object-id',
+        'time' => '2018-01-01T12:30:00Z',
+        'date' => '2018-01-01',
+        'datetime' => '2018-01-01T12:30:00+00:00',
+        'properties' => {
+          'nested_time' => '2018-01-01T12:30:00Z'
+        }
+      )
+    end
+  end
+
   describe 'additional methods' do
     context 'when there is an corresponding attribute' do
       it 'should return the attribute\'s value' do

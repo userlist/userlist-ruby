@@ -2,6 +2,8 @@
 
 ## Unreleased (main)
 
+- Serialize date and time values (including nested properties) as ISO 8601, regardless of whether ActiveSupport is loaded
+
 ## v1.2.0 (2026-12-07)
 
 - Generate tokens without relying on the base64 library, which is no longer a default gem on Ruby 3.4 and later

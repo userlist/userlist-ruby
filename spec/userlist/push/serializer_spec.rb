@@ -412,7 +412,7 @@ RSpec.describe Userlist::Push::Serializer do
       it 'should return the correct payload' do
         expect(payload).to eq(
           name: 'example_event',
-          occurred_at: event.occurred_at,
+          occurred_at: event.occurred_at.iso8601,
           user: {
             identifier: 'user-identifier',
             email: 'foo@example.com',
@@ -469,7 +469,7 @@ RSpec.describe Userlist::Push::Serializer do
         end
 
         it 'should set a default occurred_at' do
-          expect(payload[:occurred_at]).to be_within(1).of(Time.now)
+          expect(Time.iso8601(payload[:occurred_at])).to be_within(1).of(Time.now)
         end
       end
 
@@ -498,7 +498,7 @@ RSpec.describe Userlist::Push::Serializer do
         it 'should return the correct payload' do
           expect(payload).to eq(
             name: 'example_event',
-            occurred_at: event.occurred_at,
+            occurred_at: event.occurred_at.iso8601,
             user: {
               identifier: 'user-identifier',
               email: 'foo@example.com',
