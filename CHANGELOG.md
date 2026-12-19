@@ -2,6 +2,8 @@
 
 ## Unreleased (main)
 
+## v1.2.1 (2026-12-19)
+
 - Serialize date and time values (including nested properties) as ISO 8601, regardless of whether ActiveSupport is loaded
 
 ## v1.2.0 (2026-12-07)
